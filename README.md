@@ -3,19 +3,20 @@
 ### Changelog
 
 **2.0** The editor update, still compatible with the original questions, but major changes in the system:
- - [TODO] Remove internal support for alternative editors, use qbank-plugins to do that if you need them.
+ - [TODO] Remove internal support for alternative editors, use qbank-plugins combined with qbank_importasversion to do that if you need them.
  - [TODO] Remove the `editorapi.php` tooling used to pass information to and from possible alternative editors. Much of the tooling related to working with JSON formated question-definitions left at the same time, we go for Moodle-XML like STACK does, and deal with attachements there.
  - Add Moodle style format selection to all CASText fields, not forcing HTML anymore.
  - Call-stacks, i.e., state-variables with special type can be used to maintain a stack of scene-names and a transition may pop the target from one using the normal PRT-logic, this was previously possible by custom feedback-variable logic, but now supportted directly. Remember to push stomething into those stacks. Basically, for cases where you use a subgraph of scenes as a "function" and define the return scene through a state-variable, now its simpler to have a single stack and deal with those subgraphs calling their own "functions". For a state-variable to function in these roles and for the PRT-editor to provide these as options the "type" of the variable must be defined and be `scene` for a direct singular reference and `[scene]` for a stack of scenes, both require a default value to be set and that it is the name of the start scene, e.g., `"entry"` or `["entry"]`. The stack being empty when being popped is going to be a runtime error, so do remember to push items into it, also if the name does nto match a scene-name that is going to be a runtime error.
  - [TODO] An API in the style of STACK-API is also present, it replaces the old `editorapi.php` with a stateles version that could be used by editors or people wanting to integrate Stateful into other contexts
  - [TODO] And most importantly, we now have a Moodle forms based editor for quick edits of questions in the systems running them. Do note that this editor is an AI contribution and might not be as thought out as a mature editor like STACKs is so it may develop quite fast in the coming versions.
  - STACK 4.14 is the current lowest required version. And Moodle 5.1 is the lower limit for Moodle.
+ - [TODO] Added the validation and feedback functions familiar from STACKs input options.
 
 **1.2.2** STACK 4.8, mainly changes to CASText2
 
 **1.2.1** Fixes button inputs on newer Moodles, also now in sync with STACK 4.6 which is now the required version.
 
-**1.2** Rest of the move of CASText2 to STACK now with all the `[[textdownload]]` and other features. Removes own `[[reveal]]` block as redundant. **Drops support from pre 4.0 Moodles and requires STACK 4.4.3.** Do note the changes to `[[commonstring]]`, it now targets STACK strings if you used it with STateful strings you need to rename that block to `[[statefulcs]]`.
+**1.2** Rest of the move of CASText2 to STACK now with all the `[[textdownload]]` and other features. Removes own `[[reveal]]` block as redundant. **Drops support from pre 4.0 Moodles and requires STACK 4.4.3.** Do note the changes to `[[commonstring]]`, it now targets STACK strings if you used it with Stateful strings you need to rename that block usage to `[[statefulcs]]`.
 
 **1.1** (never released) Move CASText2 over to STACK. Use the new security system and various other things from STACK 4.4. Note! This release does a run-time patch of STACKs CASText2 so that we can keep using the `[[reveal]]`-block (`[[index]]` and `[[indexing]]` are in the same situation), this means that it becomes active on the STACK side as well but won't work there as STACK does not use the same input system. Also we now use a different `[[commonstring]]`-block, if you want to use ours use `[[statefulcs]]`, this unfortunately breaks things that have used the `[[commonstring]]` on our side, but you now get access to both question types localised strings.
 
