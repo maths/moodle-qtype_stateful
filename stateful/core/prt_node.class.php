@@ -37,6 +37,7 @@ class stateful_prt_node implements stateful_model {
 
     /* castext feedback */
     public $truefeedback;
+    public $truefeedbackformat = 1;
     /* If end of branch variable tuning */
     public $truevariables;
     /* name of next node or scene reference */
@@ -50,10 +51,11 @@ class stateful_prt_node implements stateful_model {
     /* cas expression for the value to use */
     public $truepenalty = '';
 
-/* JSON stored representation of the test inputs that should lead to this exit */
+    /* JSON stored representation of the test inputs that should lead to this exit */
     public $truetests;
 
     public $falsefeedback;
+    public $falsefeedbackformat = 1;
     public $falsevariables;
     public $falsenext;
     public $falsescoremode   = '+';
@@ -86,6 +88,7 @@ class stateful_prt_node implements stateful_model {
         $this->quiet   = $data->quiet;
 
         $this->truefeedback  = $data->truefeedback;
+        $this->truefeedbackformat  = $data->truefeedbackformat;
         $this->truevariables = $data->truevariables;
         // TODO: match names.
         $this->truenext        = $data->truenextnode;
@@ -96,6 +99,7 @@ class stateful_prt_node implements stateful_model {
         $this->truetests       = $data->truetests;
 
         $this->falsefeedback    = $data->falsefeedback;
+        $this->falsefeedbackformat    = $data->falsefeedbackformat;
         $this->falsevariables   = $data->falsevariables;
         $this->falsenext        = $data->falsenextnode;
         $this->falsescoremode   = $data->falsescoremode;

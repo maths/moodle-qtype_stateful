@@ -36,6 +36,8 @@ class stateful_scene implements stateful_model {
 
     // Presentation
     public $scenetext;
+    public $scenetextformat = 1;
+
 
 
     public function __construct(
@@ -57,6 +59,7 @@ class stateful_scene implements stateful_model {
         $this->description    = $data->description;
         $this->scenevariables = $data->scenevariables;
         $this->scenetext      = $data->scenetext;
+        $this->scenetextformat= $data->scenetextformat;
 
         // Again name and declaration order trickery.
         $tmp          = [];

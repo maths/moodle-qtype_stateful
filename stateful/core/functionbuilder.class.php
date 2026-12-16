@@ -425,7 +425,17 @@ class stateful_function_builder {
                 '') {
                 $nn   = self::pc($node, 'truefeedback');
                 $ct2options['context'] = $nn;
-                $code = castext2_parser_utils::compile($node->truefeedback, castext2_parser_utils::RAWFORMAT, $ct2options)->toString();
+                $text = $node->truefeedback;
+                $fmt = castext2_parser_utils::RAWFORMAT;
+                switch ($node->truefeedbackformat) {
+                    case 0:
+                        $text = '[[demoodle]]' . $text . '[[/demoodle]]';
+                        break;
+                    case 4:
+                        $fmt = castext2_parser_utils::MDFORMAT;
+                        break;
+                }
+                $code = castext2_parser_utils::compile($text, $fmt, $ct2options)->toString();
                 $r .= ",_EC(errcatch(_FEEDBACK:castext_concat(_FEEDBACK,$code)),$nn)"
                 ;
             }
@@ -540,7 +550,17 @@ class stateful_function_builder {
                 '') {
                 $nn   = self::pc($node, 'falsefeedback');
                 $ct2options['context'] = $nn;
-                $code = castext2_parser_utils::compile($node->falsefeedback, castext2_parser_utils::RAWFORMAT, $ct2options)->toString();
+                $text = $node->falsefeedback;
+                $fmt = castext2_parser_utils::RAWFORMAT;
+                switch ($node->falsefeedbackformat) {
+                    case 0:
+                        $text = '[[demoodle]]' . $text . '[[/demoodle]]';
+                        break;
+                    case 4:
+                        $fmt = castext2_parser_utils::MDFORMAT;
+                        break;
+                }
+                $code = castext2_parser_utils::compile($text, $fmt, $ct2options)->toString();
                 $r .= ",_EC(errcatch(_FEEDBACK:castext_concat(_FEEDBACK,$code)),$nn)"
                 ;
             }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="question/type/stateful/db" VERSION="2020020100" COMMENT="XMLDB file for Moodle question/type/stateful"
+<XMLDB PATH="question/type/stateful/db" VERSION="2026113000" COMMENT="XMLDB file for Moodle question/type/stateful"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
 >
@@ -10,6 +10,7 @@
         <FIELD NAME="questionid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Foreign key link to question.id"/>
         <FIELD NAME="questionvariables" TYPE="text" DEFAULT="" NOTNULL="true" SEQUENCE="false" COMMENT="Maxima code that is run when the question is started to initialise variables."/>
         <FIELD NAME="questionnote" TYPE="text" DEFAULT="" NOTNULL="true" SEQUENCE="false" COMMENT="CAS text. This should be a short summary of which random variant of the question the student saw."/>
+        <FIELD NAME="questionnoteformat" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="The FORMAT_... for the question note"/>
         <FIELD NAME="questionsimplify" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Whether to simplify expressions in the question text, question variables, etc."/>
         <FIELD NAME="assumepositive" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Whether to assume that variables are positive."/>
         <FIELD NAME="assumereal" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Whether to assume that variables are real."/>
@@ -40,6 +41,7 @@
         <FIELD NAME="description" TYPE="text" DEFAULT="" NOTNULL="false" SEQUENCE="false" COMMENT="Optional description of the purpose of this scene."/>
         <FIELD NAME="scenevariables" TYPE="text" DEFAULT="" NOTNULL="true" SEQUENCE="false" COMMENT="Maxima code that is run when the scene is started to initialise variables."/>
         <FIELD NAME="scenetext" TYPE="text" DEFAULT="" NOTNULL="true" SEQUENCE="false" COMMENT="The CASText rendering this scene."/>
+        <FIELD NAME="scenetextformat" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="The FORMAT_... for the scene text"/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
@@ -138,6 +140,7 @@
         <FIELD NAME="truepenalty" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="The penalty to use when the test returns true."/>
         <FIELD NAME="truenextnode" TYPE="char" LENGTH="265" NOTNULL="false" SEQUENCE="false" COMMENT="The node name or scene to go to next when the test returns true."/>
         <FIELD NAME="truefeedback" TYPE="text" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Any extra feedback to add when the test returns true."/>
+        <FIELD NAME="truefeedbackformat" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="The FORMAT_... for the true feedback of a PRT node"/>
  	      <FIELD NAME="truevariables" TYPE="text" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Additional expressions that should be computed before evaluating the next node or changing scene."/>
         <FIELD NAME="truetests" TYPE="text" NOTNULL="true" SEQUENCE="false" DEFAULT="[]" COMMENT="JSON presentation of test inputs triggering this branch."/>
         <FIELD NAME="falsescoremode" TYPE="char" LENGTH="4" NOTNULL="true" DEFAULT="=" SEQUENCE="false" COMMENT="How to adjust the score when the test is false."/>
@@ -146,6 +149,7 @@
         <FIELD NAME="falsepenalty" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="The penalty to use when the test returns false."/>
         <FIELD NAME="falsenextnode" TYPE="char" LENGTH="265" NOTNULL="false" SEQUENCE="false" COMMENT="The node name or scene to go to next when the test returns false."/>
         <FIELD NAME="falsefeedback" TYPE="text" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Any extra feedback to add when the test returns false."/>
+        <FIELD NAME="falsefeedbackformat" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="The FORMAT_... for the false feedback of a PRT node"/>
     		<FIELD NAME="falsevariables" TYPE="text" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Additional expressions that should be computed before evaluating the next node or changing scene."/>
         <FIELD NAME="falsetests" TYPE="text" NOTNULL="true" SEQUENCE="false" DEFAULT="[]" COMMENT="JSON presentation of test inputs triggering this branch."/>
       </FIELDS>

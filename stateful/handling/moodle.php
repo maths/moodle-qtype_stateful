@@ -427,6 +427,7 @@ class stateful_handling_moodle {
             $row->scenetext = self::save_files($scene->scenetext,
                 $draftfilearea, $context->id, 'qtype_stateful', 'scenetext',
                 $scene->id);
+            $row->scenetextformat = $scene->scenetextformat;
             $row->name           = $scene->name;
             $row->scenevariables = $scene->scenevariables;
             $row->description    = $scene->description;
@@ -816,6 +817,8 @@ class stateful_handling_moodle {
                         === null ? '' : $node->falsefeedback, $draftfilearea,
                         $context->id,
                         'qtype_stateful', 'prtnodefalsefeedback', $node->id);
+                    $row->truefeedbackformat = $node->truefeedbackformat;
+                    $row->falsefeedbackformat = $node->falsefeedbackformat;
 
                     $DB->update_record('qtype_stateful_prt_nodes', $row);
                 }
@@ -873,6 +876,7 @@ class stateful_handling_moodle {
         // Then do some colelction and initialsie the nested stuff.
         $question->questionvariables = $questiondata->options->questionvariables;
         $question->questionnote    = $questiondata->options->questionnote;
+        $question->questionnoteformat    = $questiondata->options->questionnoteformat;
         $question->entryscene      = $questiondata->options->entryscene;
         $question->stackversion    = $questiondata->options->stackversion;
         $question->statefulversion = $questiondata->options->statefulversion;

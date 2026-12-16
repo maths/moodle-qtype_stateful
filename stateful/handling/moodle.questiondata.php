@@ -43,8 +43,8 @@ class stateful_handling_moodle_questiondata {
             $t = new stdClass();
         }
         $t->qtype = 'stateful';
-        $t->questiontextformat = FORMAT_HTML;
-        $t->generalfeedbackformat = FORMAT_HTML;
+        $t->questiontextformat = $from->questiontextformat;
+        $t->generalfeedbackformat = $from->generalfeedbackformat;
 
         foreach (['id', 'category', 'contextid', 'parent', 'name', 
                   'questiontext', 'generalfeedback', 'defaultmark',

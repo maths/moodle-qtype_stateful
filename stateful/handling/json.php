@@ -70,6 +70,9 @@ class stateful_handling_json {
             $r->questiontext       = $data['description'];
             $r->questiontextformat = FORMAT_HTML;
         }
+        if (array_key_exists('descriptionformat', $data)) {
+            $r->questiontextformat = self::format_id($data['descriptionformat']);
+        }
         if (array_key_exists('pointvalue', $data)) {
             $r->defaultmark = $data['pointvalue'];
         }
@@ -90,6 +93,10 @@ class stateful_handling_json {
         }
         if (array_key_exists('questionnote', $data)) {
             $r->questionnote = $data['questionnote'];
+            $r->questionnoteformat = FORMAT_HTML;
+        }
+        if (array_key_exists('questionnoteformat', $data)) {
+            $r->questionnoteformat = self::format_id($data['questionnoteformat']);
         }
         if (array_key_exists('variants', $data)) {
             $r->variants = json_encode($data['variants']);
@@ -212,6 +219,9 @@ class stateful_handling_json {
                 $data['files'], $r->id, 'question', 'generalfeedback');
             $r->generalfeedbackformat = FORMAT_HTML;
         }
+        if (array_key_exists('modelsolutionformat', $data)) {
+            $r->generalfeedbackformat = self::format_id($data['modelsolutionformat']);
+        }
 
         $r->scenes = [];
         if (array_key_exists('scenes', $data)) {
@@ -259,6 +269,11 @@ class stateful_handling_json {
             } else {
                 $r->scenetext = $data['scenetext'];
             }
+        }
+        if (array_key_exists('scenetextformat', $data)) {
+            $r->scenetextformat = self::format_id($data['scenetextformat']);
+        } else {
+            $r->scenetextformat = 1;
         }
 
         $r->inputs = [];
@@ -392,6 +407,11 @@ class stateful_handling_json {
                 } else {
                     $n->truefeedback = '';
                 }
+                if (array_key_exists('feedbackformat', $value['true'])) {
+                    $n->truefeedbackformat = self::format_id($value['true']['feedbackformat']);
+                } else {
+                    $n->truefeedbackformat = 1;
+                }
                 if (array_key_exists('variables', $value['true']) && $value[
                     'true']['variables'] !== null) {
                     $n->truevariables = $value['true']['variables'];
@@ -452,6 +472,11 @@ class stateful_handling_json {
                         'prtnodefalsefeedback');
                 } else {
                     $n->falsefeedback = '';
+                }
+                if (array_key_exists('feedbackformat', $value['false'])) {
+                    $n->falsefeedbackformat = self::format_id($value['false']['feedbackformat']);
+                } else {
+                    $n->falsefeedbackformat = 1;
                 }
                 if (array_key_exists('variables', $value['false']) && $value[
                     'false']['variables'] !== null) {
@@ -543,6 +568,7 @@ class stateful_handling_json {
         $r['version']     = (int) $question->version;
         $r['name']        = $question->name;
         $r['description'] = $question->questiontext;
+        $r['descriptionformat'] = stateful_handling_json::format_str($question->questiontextformat);
         $r['pointvalue']  = self::decimal_clear($question->defaultmark);
         if (intval($r['pointvalue']) == $r['pointvalue']) {
             $r['pointvalue'] = intval($r['pointvalue']);
@@ -588,6 +614,8 @@ class stateful_handling_json {
         }
 
         $r['questionnote'] = $question->questionnote;
+        $r['questionnoteformat'] = stateful_handling_json::format_str($question->questionnoteformat);
+
         if ($question->variants === '' || $question->variants === '{}' || $question->variants === null) {
             $r['variants'] = [];
         } else {
@@ -667,6 +695,7 @@ class stateful_handling_json {
         } else {
             $r['scenetext'] = $scene->scenetext;
         }
+        $r['scenetextformat'] = stateful_handling_json::format_str($scene->scenetextformat);
 
         $r['inputs'] = [];
         foreach ($scene->inputs as $name => $input) {
@@ -729,6 +758,7 @@ class stateful_handling_json {
                     $with_attachments, $extract_to, $node->id, 'qtype_stateful'
                     ,
                     'prtnodetruefeedback'),
+                'feedbackformat' => self::format_str($node->truefeedbackformat),
                 'variables' => $node->truevariables,
                 'next' => $node->truenext,
                 'scoremode' => $node->truescoremode,
@@ -754,6 +784,7 @@ class stateful_handling_json {
                     $with_attachments, $extract_to, $node->id, 'qtype_stateful'
                     ,
                     'prtnodefalsefeedback'),
+                'feedbackformat' => self::format_str($node->falsefeedbackformat),
                 'variables' => $node->falsevariables,
                 'next' => $node->falsenext,
                 'scoremode' => $node->falsescoremode,
@@ -1075,6 +1106,7 @@ class stateful_handling_json {
             'minLength' => 1
         ];
         $r['properties']['description'] = ['type' => 'string'];
+        $r['properties']['descriptionformat']= ['type' => 'string', 'enum' => ['html', 'moodle', 'plain', 'wiki', 'markdown', 'md']];
         // In case the 0.0005 seems od it is there to limit the number of decimals
         // and as we are playing with floats 0.0005 is way more accurate than the
         // implied 0.001 although one can now split that in half...
@@ -1089,7 +1121,9 @@ class stateful_handling_json {
         
         $r['properties']['questionvariables'] = ['type' => 'string'];
         $r['properties']['questionnote']      = ['type' => 'string'];
+        $r['properties']['questionnoteformat']= ['type' => 'string', 'enum' => ['html', 'moodle', 'plain', 'wiki', 'markdown', 'md']];
         $r['properties']['modelsolution']     = ['type' => 'string'];
+        $r['properties']['modelsolutionformat']= ['type' => 'string', 'enum' => ['html', 'moodle', 'plain', 'wiki', 'markdown', 'md']];
 
         // We cannot check for uniquenes of names or numbers but we can atleast stop spamming of the same var...
         $r['properties']['statevariables'] = [
@@ -1141,6 +1175,7 @@ class stateful_handling_json {
         $s['properties']['description']    = ['type' => 'string'];
         $s['properties']['scenevariables'] = ['type' => 'string'];
         $s['properties']['scenetext']      = ['type' => 'string'];
+        $s['properties']['scenetextformat']= ['type' => 'string', 'enum' => ['html', 'moodle', 'plain', 'wiki', 'markdown', 'md']];
 
         $s['properties']['inputs'] = [
             'type' => 'array',
@@ -1248,6 +1283,7 @@ class stateful_handling_json {
 
         $t                            = $n['properties']['true'];
         $t['properties']['feedback']  = ['type' => 'string'];
+        $t['properties']['feedbackformat']= ['type' => 'string', 'enum' => ['html', 'moodle', 'plain', 'wiki', 'markdown', 'md']];
         $t['properties']['variables'] = ['type' => 'string'];
         $t['properties']['next']      = ['type' => 'string'];
         $t['properties']['score']     = ['type' => 'string'];
@@ -1348,4 +1384,41 @@ class stateful_handling_json {
         return $r;
     }
 
+
+    // Maps string values to Moodle integer values.
+    // Does not use the Moodle constants directly to help mapping to 
+    // other places.
+    public static function format_id(string $string): int {
+        switch (strtolower(trim($string))) {
+            case 'moodle':
+                return 0; // FORMAT_MOODLE
+            case 'html':
+                return 1; // FORMAT_HTML
+            case 'plain':
+                return 2; // FORMAT_PLAIN
+            case 'wiki':
+                return 3; // FORMAT_WIKI
+            case 'markdown':
+            case 'md':
+                return 4; // FORMAT_MARKDOWN
+            default:
+                return 1; // FORMAT_HTML
+        }
+    }
+    public static function format_str(int $i): string {
+        switch ($i) {
+            case 0:
+                return 'moodle';
+            case 1:
+                return 'html';
+            case 2:
+                return 'plain';
+            case 3:
+                return 'wiki';
+            case 4:
+                return 'md'; 
+            default:
+                return 'html';
+        }
+    }
 }

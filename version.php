@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Stateful.  If not, see <http://www.gnu.org/licenses/>.
 defined('MOODLE_INTERNAL') || die();
-$plugin->version      = 2024112000;
-$plugin->requires     = 2022041900;
+$plugin->version      = 2026113000;
+$plugin->requires     = 2025100600;
 $plugin->component    = 'qtype_stateful';
 $plugin->maturity     = MATURITY_STABLE;
-$plugin->release      = '1.2.2 for Moodle 4.0+, PHP 7.1+, STACK 4.8+';
+$plugin->release      = '2.0.0 for Moodle 5.1+, PHP 8.2+, STACK 4.14+';
 $plugin->dependencies = [
-    'qtype_stack' => 2024111500,
+    'qtype_stack' => 2026101500,
     'qbehaviour_stateful' => 2024112000
 ];

@@ -205,7 +205,75 @@ function xmldb_qtype_stateful_upgrade($oldversion) {
         }
     }
 
-    $latest = 2023052400;
+    // Add format details for various fields. Stateful 2.0 no longer forces everyone to use HTML.
+    if ($oldversion < 2026113000) {
+        // Define question note format field to be added to qtype_stateful_options.
+        $table = new xmldb_table('qtype_stateful_options');
+        $field = new xmldb_field(
+            'questionnoteformat',
+            XMLDB_TYPE_INTEGER,
+            '2',
+            null,
+            XMLDB_NOTNULL,
+            null,
+            '1',
+            'questionnote'
+        );
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Define scene text format field to be added to qtype_stateful_scenes.
+        $table = new xmldb_table('qtype_stateful_scenes');
+        $field = new xmldb_field(
+            'scenetextformat',
+            XMLDB_TYPE_INTEGER,
+            '2',
+            null,
+            XMLDB_NOTNULL,
+            null,
+            '1',
+            'scenetext'
+        );
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Define feedback format fields to be added to qtype_stateful_scenes.
+        $table = new xmldb_table('qtype_stateful_prt_nodes');
+        $field = new xmldb_field(
+            'truefeedbackformat',
+            XMLDB_TYPE_INTEGER,
+            '2',
+            null,
+            XMLDB_NOTNULL,
+            null,
+            '1',
+            'truefeedback'
+        );
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        $field = new xmldb_field(
+            'falsefeedbackformat',
+            XMLDB_TYPE_INTEGER,
+            '2',
+            null,
+            XMLDB_NOTNULL,
+            null,
+            '1',
+            'falsefeedback'
+        );
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Savepoint reached.
+        upgrade_plugin_savepoint(true, 2026113000, 'qtype', 'stateful');
+    }
+
+
+    $latest = 2026113000;
     if ($oldversion < $latest) {
         upgrade_plugin_savepoint(true, $latest, 'qtype', 'stateful');
         // For every update we clear the compile caches.
