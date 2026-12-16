@@ -56,14 +56,15 @@ class stateful_handling_validation {
         $both              = true;
         if ($node->truenext !== null && $node->truenext !== '' && !
             (strpos($node->truenext, '$SCENE:') === 0 || strpos(
-                $node->truenext, '$SVAR:') === 0)) {
+                $node->truenext, '$SVAR:') === 0 || strpos($node->truenext, '$STACK:') === 0)) {
             $both = $both && self::recurse_nodes($node->prt->nodes[$node->
                 truenext],
                 $path);
         }
         if ($node->falsenext !== null && $node->falsenext !== '' &&
             !(strpos($node->falsenext, '$SCENE:') === 0 || strpos(
-                $node->falsenext, '$SVAR:') === 0)) {
+                $node->falsenext, '$SVAR:') === 0 || strpos(
+                $node->falsenext, '$STACK:') === 0)) {
             $both = $both && self::recurse_nodes($node->prt->nodes[$node->
                 falsenext],
                 $path);
@@ -206,7 +207,8 @@ class stateful_handling_validation {
                         $node->truevariables !== null && trim($node->
                             truevariables) !== '') {
                         if (strpos($node->truenext, '$SCENE:') === 0 || strpos(
-                            $node->truenext, '$SVAR:') === 0) {
+                            $node->truenext, '$SVAR:') === 0 || strpos(
+                            $node->truenext, '$STACK:') === 0) {
                             try {
                                 $ast = maxima_parser_utils::parse($node->
                                     truevariables);
@@ -245,7 +247,8 @@ class stateful_handling_validation {
                         $node->falsevariables !== null && trim($node->
                             falsevariables) !== '') {
                         if (strpos($node->falsenext, '$SCENE:') === 0 || strpos
-                            ($node->falsenext, '$SVAR:') === 0) {
+                            ($node->falsenext, '$SVAR:') === 0 || strpos
+                            ($node->falsenext, '$STACK:') === 0) {
                             try {
                                 $ast = maxima_parser_utils::parse($node->
                                     falsevariables);

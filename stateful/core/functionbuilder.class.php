@@ -415,6 +415,21 @@ class stateful_function_builder {
             $sec);
 
                 $r .= ',' . $tv;
+            } else if ($node->truenext !== null && strpos($node->truenext, '$STACK:') === 0) {
+                $r .= ',SCENE_NEXT:pop(' . substr($node->truenext, 7) . ')';
+                // This commentted out bit happens outside the PRT logic to ensure
+                // random seed logic stays sensible.
+                // $r .= ',SCENE_PATH:append(SCENE_PATH,[SCENE_NEXT])';
+                list($tv, $vr) = stateful_compiler::compile_keyval(
+            $node->truevariables, 
+            self::pc($node, 'truevariables', false),
+            stateful_string('section_names_node_transition_variables',
+                        ['scene' => $prt->scene->name, 'prt' => $prt->name
+                            , 'node' => $node->name,
+                            'branch' => 'true']),
+            $sec);
+
+                $r .= ',' . $tv;
             }
 
             // Once the variables are in we can render the feedback. Probably would
@@ -527,6 +542,21 @@ class stateful_function_builder {
                 $r .= ',' . $tv;
             } else if ($node->falsenext !== null && strpos($node->falsenext, '$SVAR:') === 0) {
                 $r .= ',SCENE_NEXT:' . substr($node->falsenext, 6);
+                // This commentted out bit happens outside the PRT logic to ensure
+                // random seed logic stays sensible.
+                // $r .= ',SCENE_PATH:append(SCENE_PATH,[SCENE_NEXT])';
+                list($tv, $vr) = stateful_compiler::compile_keyval(
+            $node->falsevariables, 
+            self::pc($node, 'falsevariables', false),
+            stateful_string('section_names_node_transition_variables',
+                        ['scene' => $prt->scene->name, 'prt' => $prt->name
+                            , 'node' => $node->name,
+                            'branch' => 'false']),
+            $sec);
+
+                $r .= ',' . $tv;
+            } else if ($node->falsenext !== null && strpos($node->falsenext, '$STACK:') === 0) {
+                $r .= ',SCENE_NEXT:pop(' . substr($node->falsenext, 7) . ')';
                 // This commentted out bit happens outside the PRT logic to ensure
                 // random seed logic stays sensible.
                 // $r .= ',SCENE_PATH:append(SCENE_PATH,[SCENE_NEXT])';

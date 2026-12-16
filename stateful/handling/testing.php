@@ -67,7 +67,7 @@ class stateful_handling_testing {
                     $node->falsetests = json_decode($node->falsetests, true);
                 }
                 // There could be tests in the structure tied to things that no longer lead to exit and we ignore them.
-                if (($node->truenext === null) || (strpos($node->truenext, '$SCENE:') === 0) || (strpos($node->truenext, '$SVAR:') === 0)) {
+                if (($node->truenext === null) || (strpos($node->truenext, '$SCENE:') === 0) || (strpos($node->truenext, '$SVAR:') === 0) || (strpos($node->truenext, '$STACK:') === 0)) {
                     foreach ($node->truetests as $testcase) {
                         $tests++;
                         $val = '["stack_map",["prt",' . stack_utils::php_string_to_maxima_string($prt->name) . '],';
@@ -91,7 +91,7 @@ class stateful_handling_testing {
                         $statements[] = stack_ast_container_silent::make_from_teacher_source('_tests:append(_tests,[' . $val . '])', 'build test-case');
                     }
                 }
-                if (($node->falsenext === null) || (strpos($node->falsenext, '$SCENE:') === 0) || (strpos($node->falsenext, '$SVAR:') === 0)) {
+                if (($node->falsenext === null) || (strpos($node->falsenext, '$SCENE:') === 0) || (strpos($node->falsenext, '$SVAR:') === 0) || (strpos($node->falsenext, '$STACK:') === 0)) {
                     foreach ($node->falsetests as $testcase) {
                         $tests++;
                         $val = '["stack_map",["prt",' . stack_utils::php_string_to_maxima_string($prt->name) . '],';
